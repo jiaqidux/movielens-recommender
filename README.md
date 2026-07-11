@@ -19,7 +19,7 @@ cd movielens-recommender
  
 ### 2. Install the dependencies
  
-The project needs Python 3. All required packages are listed in `requirements.txt`, so a single command installs everything.
+The project needs Python 3. All required packages are listed in `requirements.txt`.
  
 ```
 pip install -r requirements.txt
