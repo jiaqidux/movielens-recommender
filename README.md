@@ -96,25 +96,15 @@ The project measures two standard recommendation metrics:
 - **Recall@k**: out of all the movies the user actually liked in the test set, how many did we manage to recommend?  
 
 The `precision_recall` function in `main.py` computes these metrics for every user in the test set and returns the average precision and recall across all users.
-
 ### Results
 
-Running `evaluate.py` twice gave the following results:
-
-**Run 1**
+Running `evaluate.py` gives the following results (fixed random seed `42`, so they are reproducible):
 
 ```text
-Genre-based  — Precision@10: 0.0242, Recall@10: 0.0255
-SVD-based    — Precision@10: 0.1440, Recall@10: 0.1325
+Genre-based  — Precision@10: 0.0245, Recall@10: 0.0239
+SVD-based    — Precision@10: 0.1390, Recall@10: 0.1339
 ```
 
-**Run 2**
+The SVD-based recommender clearly outperforms the genre-based one. It scores around 0.14 on Precision@10, while the genre-based recommender stays around 0.025 (more than 5 times lower). The same trend appears for Recall@10 (0.134 vs 0.024), showing that collaborative filtering is much better at identifying movies users are likely to enjoy than relying only on genre similarity.
 
-```text
-Genre-based  — Precision@10: 0.0256, Recall@10: 0.0237
-SVD-based    — Precision@10: 0.1451, Recall@10: 0.1320
-```
-
-The small differences between runs come from the train/test split being shuffled randomly each time `main.py` runs, but the overall pattern is consistent.
-
-The SVD-based recommender clearly outperforms the genre-based one. It scores around 0.14–0.15 on Precision@10, while the genre-based recommender stays around 0.025. The same trend appears for Recall@10, showing that collaborative filtering is much better at identifying movies users are likely to enjoy than relying only on genre similarity.
+Evaluation uses an 80/20 train/test split per user on MovieLens 100k, with a rating of 4 or higher counted as "liked".
