@@ -1,3 +1,9 @@
+import random
+import numpy as np
+
+random.seed(42)
+np.random.seed(42)
+
 from functools import partial
 from main import precision_recall, recommend_for_user, recommend_for_user_svd
 k = 10

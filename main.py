@@ -1,3 +1,4 @@
+from functools import cache
 import math
 import numpy as np
 import pandas as pd
@@ -115,6 +116,7 @@ def get_liked_movies(user_id, rating, db):
     return pd.read_sql_query(query, conn, params=(user_id, rating))["title"].tolist()
 
 # recommendation based on movie genres
+@cache
 def recommend_similar_movies(movie_title, top_n=5):
     # .index returns a pandas structure Index([i], dtype='int64') where i is the actual index of the row
     # we simply do .index[0] to get i 
